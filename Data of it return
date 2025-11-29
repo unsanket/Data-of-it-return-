@@ -1,0 +1,43 @@
+#include <stdio.h>
+struct employee {
+    int id;
+    char name[50];
+    int returns;
+};
+int main() {
+    struct employee e[5], temp;
+    int i, j;
+    
+    for(i = 0; i < 5; i++) {
+        printf("Employee ID: ");
+        scanf("%d", &e[i].id);
+        printf("Name: ");
+        scanf("%s", e[i].name);
+        printf("Returns: ");
+        scanf("%d", &e[i].returns);
+
+        printf("-----------------------------\n");
+    }
+
+    for(i = 0; i < 5; i++) {
+        for(j = 0; j < 4; j++) {
+            if(e[j].returns < e[j + 1].returns) {
+                temp = e[j];
+                e[j] = e[j + 1];
+                e[j + 1] = temp;
+            }
+        }
+    }
+
+   
+    printf("\n--- EMPLOYEE DETAILS (HIGH → LOW RETURNS) ---\n");
+
+    for(i = 0; i < 5; i++) {
+        printf("ID: %d\n", e[i].id);
+        printf("Name: %s\n", e[i].name);
+        printf("Returns: %d\n", e[i].returns);
+        printf("-----------------------------\n");
+    }
+
+    return 0;
+}
